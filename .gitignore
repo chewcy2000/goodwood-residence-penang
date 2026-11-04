@@ -1,0 +1,5 @@
+.vercel/
+.private-integration/
+.env
+.env.*
+*.log
