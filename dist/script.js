@@ -67,19 +67,3 @@ nextPhoto.addEventListener("click", () => moveGallery(1));
 gallery.addEventListener("scroll", updateGalleryControls, { passive: true });
 new ResizeObserver(updateGalleryControls).observe(gallery);
 updateGalleryControls();
-
-const floatingEnquiry = document.querySelector(".floating-enquiry");
-const hero = document.querySelector(".hero");
-const enquiry = document.getElementById("enquire");
-
-function updateFloatingEnquiry() {
-  const pastHero = hero.getBoundingClientRect().bottom <= 0;
-  const beforeEnquiry = enquiry.getBoundingClientRect().top >= window.innerHeight;
-  floatingEnquiry.hidden = !(pastHero && beforeEnquiry);
-}
-
-const enquiryObserver = new IntersectionObserver(updateFloatingEnquiry);
-enquiryObserver.observe(hero);
-enquiryObserver.observe(enquiry);
-window.addEventListener("resize", updateFloatingEnquiry);
-updateFloatingEnquiry();
