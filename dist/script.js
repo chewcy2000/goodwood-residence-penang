@@ -72,11 +72,17 @@ function updateGalleryControls() {
 }
 
 function moveGallery(direction) {
-  const [first, second] = visibleGalleryCards();
-  if (!second) return;
-  const step = second.getBoundingClientRect().left - first.getBoundingClientRect().left;
+  const maximum = gallery.scrollWidth - gallery.clientWidth;
+  const left = gallery.getBoundingClientRect().left;
+  const padding = parseFloat(getComputedStyle(gallery).scrollPaddingLeft) || 0;
+  const targets = [0, ...visibleGalleryCards().map(card => Math.max(0, Math.min(maximum,
+    gallery.scrollLeft + card.getBoundingClientRect().left - left - padding))), maximum];
+  const target = direction > 0
+    ? targets.find(position => position > gallery.scrollLeft + 1)
+    : targets.reverse().find(position => position < gallery.scrollLeft - 1);
+  if (target === undefined) return;
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  gallery.scrollBy({ left: direction * step, behavior: reduceMotion ? "auto" : "smooth" });
+  gallery.scrollTo({ left: target, behavior: reduceMotion ? "auto" : "smooth" });
 }
 
 previousPhoto.addEventListener("click", () => moveGallery(-1));

@@ -10,10 +10,10 @@
 .gallery-filters button[aria-pressed="true"] { background: var(--navy); border-color: var(--navy); color: white; box-shadow: inset 0 -3px 0 #d6b677; }
 .gallery-filters button:hover { border-color: var(--navy); }
 .facility-photo-section .facility-gallery { --photo-height: clamp(13.5rem, 36svh, 21rem); display: flex; gap: 1rem; overflow-x: auto; scroll-behavior: smooth; padding: .2rem .2rem .65rem; scroll-padding-inline: .2rem; }
-.facility-photo-section .gallery-card { flex: 0 0 min(38vw, 30rem); min-width: 0; scroll-snap-stop: always; border-radius: 14px; }
-.gallery-visual { display: grid; place-items: center; height: var(--photo-height); overflow: hidden; background: #082c4c; }
-.gallery-visual > img { width: 100%; height: 100%; aspect-ratio: auto; object-fit: contain; }
-.photo-crop { position: relative; overflow: hidden; width: min(100%, calc(var(--photo-height) * var(--crop-ratio))); aspect-ratio: var(--photo-ratio); }
+.facility-photo-section .gallery-card { flex: 0 0 calc(var(--photo-height) * var(--image-ratio)); min-width: 0; align-self: flex-start; scroll-snap-stop: always; border: 0; border-radius: 14px; }
+.gallery-visual { width: 100%; aspect-ratio: var(--image-ratio); overflow: hidden; background: transparent; }
+.gallery-visual > img { width: 100%; height: auto; aspect-ratio: auto; }
+.photo-crop { position: relative; overflow: hidden; width: 100%; aspect-ratio: var(--photo-ratio); }
 .gallery-card .photo-crop img { position: absolute; width: var(--crop-width); max-width: none; height: auto; aspect-ratio: auto; left: var(--crop-left); top: var(--crop-top); }
 .facility-photo-section .gallery-card figcaption { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .25rem .8rem; min-height: 56px; padding: .7rem .9rem; }
 .gallery-card figcaption strong { font-size: .9rem; font-weight: 800; }
