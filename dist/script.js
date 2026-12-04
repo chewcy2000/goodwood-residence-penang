@@ -47,16 +47,33 @@ document.querySelectorAll(".tabs").forEach(initTabs);
 const gallery = document.getElementById("facility-photos");
 const galleryControls = document.querySelector(".gallery-controls");
 const [previousPhoto, nextPhoto] = galleryControls.querySelectorAll("button");
+const galleryCount = document.querySelector(".gallery-count");
+const galleryFilters = document.querySelector(".gallery-filters");
+const galleryCards = Array.from(gallery.children);
+
+function visibleGalleryCards() {
+  return galleryCards.filter(card => !card.hidden);
+}
 
 function updateGalleryControls() {
   const remaining = gallery.scrollWidth - gallery.clientWidth;
   galleryControls.hidden = remaining <= 1;
   previousPhoto.disabled = gallery.scrollLeft <= 1;
   nextPhoto.disabled = gallery.scrollLeft >= remaining - 1;
+  const cards = visibleGalleryCards();
+  const frame = gallery.getBoundingClientRect();
+  const shown = cards.filter(card => {
+    const bounds = card.getBoundingClientRect();
+    return bounds.right > frame.left + 1 && bounds.left < frame.right - 1;
+  });
+  const first = cards.indexOf(shown[0] || cards[0]) + 1;
+  const last = cards.indexOf(shown[shown.length - 1] || cards[0]) + 1;
+  galleryCount.textContent = `${first === last ? first : `${first}–${last}`} / ${cards.length}`;
 }
 
 function moveGallery(direction) {
-  const [first, second] = gallery.children;
+  const [first, second] = visibleGalleryCards();
+  if (!second) return;
   const step = second.getBoundingClientRect().left - first.getBoundingClientRect().left;
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   gallery.scrollBy({ left: direction * step, behavior: reduceMotion ? "auto" : "smooth" });
@@ -64,6 +81,27 @@ function moveGallery(direction) {
 
 previousPhoto.addEventListener("click", () => moveGallery(-1));
 nextPhoto.addEventListener("click", () => moveGallery(1));
+
+galleryFilters.querySelectorAll("button").forEach(button => {
+  button.addEventListener("click", () => {
+    const filter = button.dataset.photoFilter;
+    galleryFilters.querySelectorAll("button").forEach(option => option.setAttribute("aria-pressed", String(option === button)));
+    galleryCards.forEach(card => { card.hidden = filter !== "all" && card.dataset.photoGroup !== filter; });
+    gallery.scrollTo({ left: 0, behavior: "instant" });
+    updateGalleryControls();
+  });
+});
+galleryFilters.hidden = false;
+
+gallery.addEventListener("keydown", event => {
+  if (event.target !== gallery || !["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) return;
+  event.preventDefault();
+  if (event.key === "Home" || event.key === "End") {
+    gallery.scrollTo({ left: event.key === "Home" ? 0 : gallery.scrollWidth, behavior: "instant" });
+  } else {
+    moveGallery(event.key === "ArrowLeft" ? -1 : 1);
+  }
+});
 gallery.addEventListener("scroll", updateGalleryControls, { passive: true });
 new ResizeObserver(updateGalleryControls).observe(gallery);
 updateGalleryControls();

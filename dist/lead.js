@@ -35,8 +35,10 @@
     }
   }
 
-  document.querySelector("[data-whatsapp-viewing]").addEventListener("click", () => {
-    track("whatsapp_click", config.whatsappConversionLabel);
+  document.querySelectorAll("[data-whatsapp-viewing], [data-whatsapp-enquiry]").forEach(link => {
+    link.addEventListener("click", () => {
+      track("whatsapp_click", config.whatsappConversionLabel);
+    });
   });
 
   const form = document.querySelector(".register-form");

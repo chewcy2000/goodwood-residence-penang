@@ -10,6 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="facilities-gallery.css">
   <script src="script.js" defer></script>
   <script src="lead-config.js" defer></script>
   <script src="lead.js" defer></script>
@@ -473,32 +474,114 @@
           </ul>
         </div>
       </div>
-      <div class="facility-block facility-gallery-block">
-        <div class="gallery-heading">
-          <div><h3 id="gallery-title">Facilities gallery</h3><p class="eyebrow">ARTIST’S IMPRESSIONS</p></div>
-          <div class="gallery-controls" hidden>
-            <button type="button" aria-label="Previous facility photo" aria-controls="facility-photos">←</button>
-            <button type="button" aria-label="Next facility photo" aria-controls="facility-photos">→</button>
-          </div>
+    </section>
+
+    <section class="section facility-photo-section" id="facility-gallery" aria-labelledby="gallery-title">
+      <div class="gallery-heading">
+        <h2 id="gallery-title">Facilities gallery</h2>
+        <div class="gallery-controls" hidden>
+          <button type="button" aria-label="Previous facility photo" aria-controls="facility-photos">Previous</button>
+          <span class="gallery-count" aria-live="polite" aria-atomic="true">1 / 16</span>
+          <button type="button" aria-label="Next facility photo" aria-controls="facility-photos">Next</button>
         </div>
-        <div class="facility-gallery" id="facility-photos" role="region" aria-labelledby="gallery-title" tabindex="0">
-          <figure class="gallery-card">
-            <img src="assets/gallery-pool-deck.webp" alt="Lap pool and poolside seating at Goodwood Residence" loading="lazy">
-            <figcaption>Pool deck</figcaption>
-          </figure>
-          <figure class="gallery-card">
-            <img src="assets/gallery-pool-evening.webp" alt="Jacuzzi beside the outdoor pool at Goodwood Residence" loading="lazy">
-            <figcaption>Jacuzzi</figcaption>
-          </figure>
-          <figure class="gallery-card">
-            <img src="assets/facilities.webp" alt="Landscaped pavilion and garden at Goodwood Residence" loading="lazy">
-            <figcaption>Garden pavilion</figcaption>
-          </figure>
-          <figure class="gallery-card">
-            <img src="assets/gallery-retail.webp" alt="Ground-floor shopfronts at Goodwood Residence" loading="lazy">
-            <figcaption>Retail frontage</figcaption>
-          </figure>
-        </div>
+      </div>
+      <div class="gallery-filters" role="group" aria-label="Choose facilities photos" hidden>
+        <button type="button" data-photo-filter="all" aria-pressed="true" aria-controls="facility-photos">All photos</button>
+        <button type="button" data-photo-filter="level-1" aria-pressed="false" aria-controls="facility-photos">Entrance lobby</button>
+        <button type="button" data-photo-filter="level-7" aria-pressed="false" aria-controls="facility-photos">Level 7</button>
+        <button type="button" data-photo-filter="level-17" aria-pressed="false" aria-controls="facility-photos">Yoga area</button>
+        <button type="button" data-photo-filter="level-30" aria-pressed="false" aria-controls="facility-photos">Private sky lounge</button>
+        <button type="button" data-photo-filter="impressions" aria-pressed="false" aria-controls="facility-photos">Artist’s impressions</button>
+      </div>
+      <div class="facility-gallery" id="facility-photos" role="region" aria-labelledby="gallery-title" tabindex="0">
+        <figure class="gallery-card" data-photo-group="level-1">
+          <div class="gallery-visual"><div class="photo-crop" style="--photo-ratio:1673 / 1444;--crop-width:153.018530%;--crop-left:-26.539151%;--crop-top:-2.285319%;--crop-ratio:1.1585872576177285">
+            <img src="assets/gallery-entrance-lobby.jpeg" width="2560" height="1809" alt="Entrance lobby" loading="lazy" decoding="async">
+          </div></div>
+          <figcaption><strong>Entrance lobby</strong><small>Level 1</small></figcaption>
+        </figure>
+        <figure class="gallery-card" data-photo-group="level-7">
+          <div class="gallery-visual"><div class="photo-crop" style="--photo-ratio:2472 / 1351;--crop-width:103.559871%;--crop-left:-1.779935%;--crop-top:-5.625463%;--crop-ratio:1.8297557364914878">
+            <img src="assets/gallery-lift-lobby.jpeg" width="2560" height="1809" alt="Lift lobby waiting area" loading="lazy" decoding="async">
+          </div></div>
+          <figcaption><strong>Lift lobby waiting area</strong><small>Level 7</small></figcaption>
+        </figure>
+        <figure class="gallery-card" data-photo-group="level-7">
+          <div class="gallery-visual"><div class="photo-crop" style="--photo-ratio:1960 / 1469;--crop-width:130.612245%;--crop-left:-13.673469%;--crop-top:-1.497617%;--crop-ratio:1.3342409802586794">
+            <img src="assets/gallery-relax-lounge.jpeg" width="2560" height="1809" alt="Relax area" loading="lazy" decoding="async">
+          </div></div>
+          <figcaption><strong>Relax area</strong><small>Level 7</small></figcaption>
+        </figure>
+        <figure class="gallery-card" data-photo-group="level-7">
+          <div class="gallery-visual"><div class="photo-crop" style="--photo-ratio:2399 / 1472;--crop-width:106.711130%;--crop-left:-3.501459%;--crop-top:-1.494565%;--crop-ratio:1.6297554347826086">
+            <img src="assets/gallery-relax-garden.jpeg" width="2560" height="1809" alt="Relax area" loading="lazy" decoding="async">
+          </div></div>
+          <figcaption><strong>Relax area</strong><small>Level 7</small></figcaption>
+        </figure>
+        <figure class="gallery-card" data-photo-group="level-7">
+          <div class="gallery-visual"><div class="photo-crop" style="--photo-ratio:2399 / 1263;--crop-width:106.711130%;--crop-left:-3.501459%;--crop-top:-9.976247%;--crop-ratio:1.89944576405384">
+            <img src="assets/gallery-relax-swings.jpeg" width="2560" height="1809" alt="Relax area" loading="lazy" decoding="async">
+          </div></div>
+          <figcaption><strong>Relax area</strong><small>Level 7</small></figcaption>
+        </figure>
+        <figure class="gallery-card" data-photo-group="level-7">
+          <div class="gallery-visual"><div class="photo-crop" style="--photo-ratio:2472 / 1180;--crop-width:103.559871%;--crop-left:-1.779935%;--crop-top:-13.728814%;--crop-ratio:2.094915254237288">
+            <img src="assets/gallery-conversation-hall.jpeg" width="2560" height="1809" alt="Conversation hall" loading="lazy" decoding="async">
+          </div></div>
+          <figcaption><strong>Conversation hall</strong><small>Level 7</small></figcaption>
+        </figure>
+        <figure class="gallery-card" data-photo-group="level-7">
+          <div class="gallery-visual"><div class="photo-crop" style="--photo-ratio:2224 / 1438;--crop-width:115.107914%;--crop-left:-7.553957%;--crop-top:-2.294854%;--crop-ratio:1.5465924895688457">
+            <img src="assets/gallery-play-room.jpeg" width="2560" height="1809" alt="Play room area" loading="lazy" decoding="async">
+          </div></div>
+          <figcaption><strong>Play room area</strong><small>Level 7</small></figcaption>
+        </figure>
+        <figure class="gallery-card" data-photo-group="level-7">
+          <div class="gallery-visual"><div class="photo-crop" style="--photo-ratio:1755 / 1439;--crop-width:145.868946%;--crop-left:-22.962963%;--crop-top:-2.293259%;--crop-ratio:1.2195969423210562">
+            <img src="assets/gallery-relax-seating.jpeg" width="2560" height="1809" alt="Relax area" loading="lazy" decoding="async">
+          </div></div>
+          <figcaption><strong>Relax area</strong><small>Level 7</small></figcaption>
+        </figure>
+        <figure class="gallery-card" data-photo-group="level-17">
+          <div class="gallery-visual"><div class="photo-crop" style="--photo-ratio:1940 / 1455;--crop-width:131.958763%;--crop-left:-16.030928%;--crop-top:-2.268041%;--crop-ratio:1.3333333333333333">
+            <img src="assets/gallery-yoga-area.jpeg" width="2560" height="1809" alt="Yoga area" loading="lazy" decoding="async">
+          </div></div>
+          <figcaption><strong>Yoga area</strong><small>Level 17</small></figcaption>
+        </figure>
+        <figure class="gallery-card" data-photo-group="level-30">
+          <div class="gallery-visual"><div class="photo-crop" style="--photo-ratio:1369 / 1447;--crop-width:186.997809%;--crop-left:-43.535427%;--crop-top:-2.280581%;--crop-ratio:0.9460953697304768">
+            <img src="assets/gallery-sky-lounge-entrance.jpeg" width="2560" height="1809" alt="Private sky lounge" loading="lazy" decoding="async">
+          </div></div>
+          <figcaption><strong>Private sky lounge</strong><small>Level 30</small></figcaption>
+        </figure>
+        <figure class="gallery-card" data-photo-group="level-30">
+          <div class="gallery-visual"><div class="photo-crop" style="--photo-ratio:2313 / 1447;--crop-width:110.678772%;--crop-left:-5.361003%;--crop-top:-2.280581%;--crop-ratio:1.5984796129923982">
+            <img src="assets/gallery-sky-lounge-seating.jpeg" width="2560" height="1809" alt="Private sky lounge" loading="lazy" decoding="async">
+          </div></div>
+          <figcaption><strong>Private sky lounge</strong><small>Level 30</small></figcaption>
+        </figure>
+        <figure class="gallery-card" data-photo-group="level-30">
+          <div class="gallery-visual"><div class="photo-crop" style="--photo-ratio:2517 / 1383;--crop-width:101.708383%;--crop-left:-0.874056%;--crop-top:-4.699928%;--crop-ratio:1.8199566160520608">
+            <img src="assets/gallery-sky-lounge-city-view.jpeg" width="2560" height="1809" alt="Private sky lounge" loading="lazy" decoding="async">
+          </div></div>
+          <figcaption><strong>Private sky lounge</strong><small>Level 30</small></figcaption>
+        </figure>
+        <figure class="gallery-card" data-photo-group="impressions">
+          <div class="gallery-visual"><img src="assets/gallery-pool-deck.webp" alt="Pool deck" loading="lazy" decoding="async"></div>
+          <figcaption><strong>Pool deck</strong><small>Artist’s impression</small></figcaption>
+        </figure>
+        <figure class="gallery-card" data-photo-group="impressions">
+          <div class="gallery-visual"><img src="assets/gallery-pool-evening.webp" alt="Jacuzzi" loading="lazy" decoding="async"></div>
+          <figcaption><strong>Jacuzzi</strong><small>Artist’s impression</small></figcaption>
+        </figure>
+        <figure class="gallery-card" data-photo-group="impressions">
+          <div class="gallery-visual"><img src="assets/facilities.webp" alt="Garden pavilion" loading="lazy" decoding="async"></div>
+          <figcaption><strong>Garden pavilion</strong><small>Artist’s impression</small></figcaption>
+        </figure>
+        <figure class="gallery-card" data-photo-group="impressions">
+          <div class="gallery-visual"><img src="assets/gallery-retail.webp" alt="Retail frontage" loading="lazy" decoding="async"></div>
+          <figcaption><strong>Retail frontage</strong><small>Artist’s impression</small></figcaption>
+        </figure>
       </div>
     </section>
 
@@ -621,6 +704,6 @@
       <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true">G</span><span>GOODWOOD RESIDENCE<small>BAYAN LEPAS · PENANG</small></span></a>
     </div>
   </footer>
-  <a class="floating-enquiry" href="#register" aria-label="Register your interest in Goodwood Residence and get the latest price list"><svg class="floating-enquiry-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5 9.5 9.5 0 0 1-4-.9L3 21l1.9-5.5a9.5 9.5 0 0 1-.9-4A8.5 8.5 0 0 1 12.5 3H13a8.5 8.5 0 0 1 8 8v.5Z"/><path d="M8 9h8M8 13h5"/></svg><span class="floating-copy"><small>Goodwood Enquiry</small><strong>Get the latest price list</strong></span></a>
+  <a class="floating-enquiry" href="https://wa.me/60124146696?text=Hi%2C%20I%27m%20interested%20in%20Goodwood%20Residence.%20Could%20you%20please%20share%20the%20latest%20price%20list%20and%20available%20units%3F" target="_blank" rel="noopener" data-whatsapp-enquiry aria-label="Enquire about Goodwood Residence on WhatsApp (opens in a new tab)"><svg class="floating-enquiry-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5 9.5 9.5 0 0 1-4-.9L3 21l1.9-5.5a9.5 9.5 0 0 1-.9-4A8.5 8.5 0 0 1 12.5 3H13a8.5 8.5 0 0 1 8 8v.5Z"/><path d="M8.5 7.5c.3-.2.5-.1.7.3l.7 1.5c.2.3-.3.7-.6.9.7 1.5 1.9 2.7 3.4 3.4.2-.3.6-.8.9-.6l1.5.7c.4.2.5.4.3.7-.4.7-1.1 1.1-1.9.9-2.9-.6-5.7-3.4-6.3-6.3-.2-.6.6-1.2 1.3-1.5Z" fill="currentColor" stroke="none"/></svg><span class="floating-copy"><small>Goodwood Enquiry</small><strong>Get the latest price list</strong></span></a>
 </body>
 </html>
