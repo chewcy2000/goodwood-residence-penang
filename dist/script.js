@@ -44,6 +44,17 @@ function initTabs(tabList) {
 
 document.querySelectorAll(".tabs").forEach(initTabs);
 
+const podium = document.getElementById("level-7");
+const podiumToggle = podium.querySelector(".podium-toggle");
+podium.dataset.podiumExpanded = "false";
+podiumToggle.hidden = false;
+podiumToggle.addEventListener("click", () => {
+  const expanded = podiumToggle.getAttribute("aria-expanded") !== "true";
+  podiumToggle.setAttribute("aria-expanded", String(expanded));
+  podium.dataset.podiumExpanded = String(expanded);
+  podiumToggle.textContent = expanded ? "Show less" : "Show more";
+});
+
 const gallery = document.getElementById("facility-photos");
 const galleryControls = document.querySelector(".gallery-controls");
 const [previousPhoto, nextPhoto] = galleryControls.querySelectorAll("button");
