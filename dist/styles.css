@@ -372,10 +372,12 @@ footer { background: var(--deep); color: #dce9f4; }
   .hero { padding-bottom: 5.5rem; }
 }
 @media (max-width: 740px) {
-  html { scroll-padding-top: 70px; }
-  .nav-shell { width: 90%; min-height: 61px; }
-  .nav-shell nav { display: none; }
-  .nav-button { min-height: 40px; padding-inline: .7rem; font-size: .72rem; }
+  html { scroll-padding-top: 124px; }
+  .nav-shell { width: 90%; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: 61px auto; gap: 0 .75rem; }
+  .nav-shell nav { display: grid; grid-column: 1 / -1; grid-row: 2; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .25rem; padding-bottom: 7px; }
+  .nav-shell nav a { display: flex; align-items: center; justify-content: center; min-height: 44px; padding-inline: .15rem; border: 1px solid var(--line); border-radius: 8px; background: var(--blue); font-size: clamp(.65rem, 2.9vw, .78rem); white-space: nowrap; }
+  .nav-shell nav a:is(:active, :focus-visible) { background: var(--navy); color: white; }
+  .nav-button { grid-column: 2; grid-row: 1; min-height: 40px; padding-inline: .7rem; font-size: .72rem; }
   .brand-logo { width: clamp(145px, 43vw, 180px); }
   .hero { display: flex; flex-direction: column; min-height: auto; padding-block: 0; gap: 0; }
   .hero::before { display: none; }
