@@ -45,9 +45,9 @@ button { font: inherit; }
   justify-content: space-between;
   gap: 1rem;
 }
-.brand { display: inline-flex; align-items: center; gap: .65rem; text-decoration: none; font-size: .82rem; font-weight: 800; line-height: 1.2; letter-spacing: .09em; }
-.brand small { display: block; margin-top: .3rem; font-size: .58rem; letter-spacing: .18em; }
-.brand-mark { display: grid; place-items: center; width: 37px; height: 37px; flex: none; border: 1px solid #ae8540; border-radius: 50%; color: var(--gold-ink); font: 700 1.7rem/1 var(--serif); }
+.brand { display: inline-flex; align-items: center; flex: none; text-decoration: none; }
+.brand-logo { display: block; width: 205px; height: auto; }
+.site-header .brand-logo { filter: brightness(0) saturate(100%) invert(13%) sepia(49%) saturate(1194%) hue-rotate(167deg) brightness(95%) contrast(99%); }
 .nav-shell nav { display: flex; align-items: center; gap: clamp(1rem, 3vw, 2.6rem); }
 .nav-shell nav a { text-decoration: none; font-size: .82rem; font-weight: 800; }
 .nav-shell nav a:hover, .inline-link:hover { text-decoration: underline; text-underline-offset: 4px; }
@@ -307,7 +307,6 @@ h2 em { font-size: 1.12em; line-height: .94; }
 .enquire-grid h2 + p { margin-top: 1.05rem; color: #e3edf6; }
 footer { background: var(--deep); color: #dce9f4; }
 .footer-inner { padding-block: 1.5rem calc(6rem + env(safe-area-inset-bottom, 0px)); display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem; font-size: .72rem; }
-footer .brand-mark { color: var(--gold); }
 .floating-enquiry { position: fixed; z-index: 12; right: max(1rem, env(safe-area-inset-right)); bottom: calc(1rem + env(safe-area-inset-bottom, 0px)); display: flex; align-items: center; gap: .8rem; min-height: 64px; max-width: calc(100vw - 2rem); padding: .8rem 1.3rem; border: 1px solid #b6fbd0; border-radius: 999px; background: linear-gradient(115deg, #08763b, #128546 52%, #08743a); color: white; text-decoration: none; isolation: isolate; }
 .floating-enquiry::before { content: ""; position: absolute; inset: 2px 10px 48%; border-radius: inherit; background: linear-gradient(180deg, #ffffff24, transparent); pointer-events: none; }
 .floating-enquiry::after { content: ""; position: absolute; inset: -4px; border: 1px solid #43e98c; border-radius: inherit; box-shadow: 0 0 16px #32e77966; opacity: .55; pointer-events: none; z-index: -1; }
@@ -377,9 +376,7 @@ footer .brand-mark { color: var(--gold); }
   .nav-shell { width: 90%; min-height: 61px; }
   .nav-shell nav { display: none; }
   .nav-button { min-height: 40px; padding-inline: .7rem; font-size: .72rem; }
-  .brand { font-size: .68rem; gap: .45rem; }
-  .brand-mark { width: 31px; height: 31px; font-size: 1.35rem; }
-  .brand small { font-size: .49rem; }
+  .brand-logo { width: clamp(145px, 43vw, 180px); }
   .hero { display: flex; flex-direction: column; min-height: auto; padding-block: 0; gap: 0; }
   .hero::before { display: none; }
   .hero-inner { padding-block: 2.65rem 1.8rem; }
