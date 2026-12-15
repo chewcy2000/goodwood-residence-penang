@@ -15,6 +15,7 @@
       window.gtag = gtag;
       gtag("js", new Date());
       gtag("config", tagId);
+      if (/^G-[A-Z0-9]+$/.test(config.ga4Id || "")) gtag("config", config.ga4Id);
       tag.src = `https://www.googletagmanager.com/gtag/js?id=${tagId}`;
     }
     document.head.append(tag);
