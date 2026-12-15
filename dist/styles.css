@@ -436,6 +436,7 @@ footer { background: var(--deep); color: #dce9f4; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
+  [data-reveal], [data-reveal="photo"] img { opacity: 1 !important; transform: none !important; }
   :is(.button, .text-link, .inline-link, .floating-enquiry) { transition: none; }
   :is(.button, .text-link, .inline-link, .floating-enquiry):is(:hover, :active) { transform: none; }
   .floating-enquiry::after { animation: none; }

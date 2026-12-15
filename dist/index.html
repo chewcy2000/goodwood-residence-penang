@@ -14,6 +14,7 @@
   <script src="script.js" defer></script>
   <script src="lead-config.js" defer></script>
   <script src="lead.js" defer></script>
+  <script src="motion.js" defer></script>
 </head>
 <body id="top">
   <a class="skip" href="#main">Skip to content</a>
@@ -61,16 +62,16 @@
 
     <section class="section" id="residence" aria-labelledby="residence-title">
       <div class="residence-copy">
-        <p class="section-label">01 <span></span> THE RESIDENCE</p>
+        <p class="section-label" data-reveal="text">01 <span></span> THE RESIDENCE</p>
         <div class="section-intro">
-          <h2 id="residence-title">Welcome to<br><em>Goodwood Residence.</em></h2>
-          <div>
+          <h2 id="residence-title" data-reveal="text">Welcome to<br><em>Goodwood Residence.</em></h2>
+          <div data-reveal="text" data-reveal-delay="70">
             <p>Set along Jalan Tun Dr Awang, Goodwood Residence is a completed 35-storey condominium with 260 freehold homes. Choose between the 3+1-bedroom Type E and the four-bedroom Type D.</p>
             <p>Solar panels, rainwater harvesting and EV charging stations are among the development’s green features.</p>
           </div>
         </div>
       </div>
-      <figure class="feature-image residence-image">
+      <figure class="feature-image residence-image" data-reveal="photo" data-reveal-delay="100">
         <img src="assets/residence.webp" alt="Architectural rendering of the Goodwood Residence living room" width="1000" height="720" loading="lazy">
         <figcaption>Artist’s impression</figcaption>
       </figure>
@@ -78,12 +79,12 @@
 
     <section class="band band-blue" id="layouts" aria-labelledby="layouts-title">
       <div class="section">
-        <p class="section-label">02 <span></span> FIND YOUR SPACE</p>
+        <p class="section-label" data-reveal="text">02 <span></span> FIND YOUR SPACE</p>
         <div class="section-intro">
-          <h2 id="layouts-title">Layout <em>Plans.</em></h2>
-          <p>The layout sizes include the accessory parcel.</p>
+          <h2 id="layouts-title" data-reveal="text">Layout <em>Plans.</em></h2>
+          <p data-reveal="text" data-reveal-delay="70">The layout sizes include the accessory parcel.</p>
         </div>
-        <div class="layout-selector" aria-label="Goodwood Residence layouts">
+        <div class="layout-selector" aria-label="Goodwood Residence layouts" data-reveal="block" data-reveal-delay="90">
           <div class="tabs" aria-label="Floor plan types" data-swipe-label="floor plan" hidden>
             <button type="button" id="tab-e" aria-controls="type-e">Type E <span>3+1 Bedrooms</span></button>
             <button type="button" id="tab-d" aria-controls="type-d">Type D <span>4 Bedrooms</span></button>
@@ -119,14 +120,14 @@
     </section>
 
     <section class="section register-interest" id="register" aria-labelledby="register-title">
-      <figure class="register-photo feature-image">
+      <figure class="register-photo feature-image" data-reveal="photo">
         <img src="assets/brochure-exterior.webp" alt="Architectural rendering of Goodwood Residence in Bayan Lepas" width="1200" height="1415" loading="lazy">
         <figcaption>Artist’s impression</figcaption>
       </figure>
       <div class="register-card">
-        <p class="section-label">REGISTER YOUR INTEREST</p>
-        <h2 id="register-title">Register your <em>interest.</em></h2>
-        <p>Get the floor plans, current prices and unit availability.</p>
+        <p class="section-label" data-reveal="text">REGISTER YOUR INTEREST</p>
+        <h2 id="register-title" data-reveal="text">Register your <em>interest.</em></h2>
+        <p data-reveal="text" data-reveal-delay="70">Get the floor plans, current prices and unit availability.</p>
         <form class="register-form" method="post" hidden>
           <div class="register-fields">
             <label>Full name
@@ -408,17 +409,17 @@
     </section>
 
     <section class="section" id="facilities" aria-labelledby="facilities-title">
-      <p class="section-label">03 <span></span> FACILITIES</p>
+      <p class="section-label" data-reveal="text">03 <span></span> FACILITIES</p>
       <div class="section-intro">
-        <h2 id="facilities-title">Facilities</h2>
+        <h2 id="facilities-title" data-reveal="text">Facilities</h2>
       </div>
       <div class="facility-block facility-plan-block">
-        <h3>Podium Plan</h3>
-        <figure class="facility-plan">
+        <h3 data-reveal="text">Podium Plan</h3>
+        <figure class="facility-plan" data-reveal="block" data-reveal-delay="70">
           <img src="assets/facility-plan-podium.webp" alt="Brochure plan of the Level 7 podium and its numbered facilities" width="1900" height="1035" loading="lazy">
         </figure>
       </div>
-      <div class="facility-block">
+      <div class="facility-block" data-reveal="block" data-reveal-delay="110">
         <h3>Facilities by level</h3>
         <div class="tabs" aria-label="Facility levels" data-swipe-label="facilities level" hidden>
           <button type="button" id="tab-level-7" aria-controls="level-7">Level 7 <span>Podium</span></button>
@@ -475,7 +476,7 @@
       </div>
     </section>
 
-    <section class="section facility-photo-section" id="facility-gallery" aria-labelledby="gallery-title">
+    <section class="section facility-photo-section" id="facility-gallery" aria-labelledby="gallery-title" data-reveal="block">
       <div class="gallery-heading">
         <h2 id="gallery-title">Facilities gallery</h2>
         <div class="gallery-controls" hidden>
@@ -586,20 +587,20 @@
 
     <section class="band band-blue" id="location" aria-labelledby="location-title">
       <div class="section">
-        <p class="section-label">04 <span></span> LOCATION</p>
+        <p class="section-label" data-reveal="text">04 <span></span> LOCATION</p>
         <div class="section-intro">
-          <h2 id="location-title">Bayan Lepas.<br><em>Close to what matters.</em></h2>
-          <p>Goodwood Residence is on Jalan Tun Dr Awang, near the Bayan Lepas Free Industrial Zone, Penang International Airport and the everyday amenities of Bayan Baru.</p>
+          <h2 id="location-title" data-reveal="text">Bayan Lepas.<br><em>Close to what matters.</em></h2>
+          <p data-reveal="text" data-reveal-delay="70">Goodwood Residence is on Jalan Tun Dr Awang, near the Bayan Lepas Free Industrial Zone, Penang International Airport and the everyday amenities of Bayan Baru.</p>
         </div>
         <div class="location-content">
-          <figure class="location-map">
+          <figure class="location-map" data-reveal="block" data-reveal-delay="90">
             <img src="assets/location.webp" alt="Developer’s location map of Goodwood Residence and surrounding Bayan Lepas landmarks" width="1322" height="1026" loading="lazy">
             <figcaption>
               <span><strong>Goodwood Residence</strong><small>Jalan Tun Dr Awang · Bayan Lepas</small></span>
               <small>Project location map</small>
             </figcaption>
           </figure>
-          <div class="nearby-column">
+          <div class="nearby-column" data-reveal="block" data-reveal-delay="140">
             <div class="nearby-heading">
               <h3 id="nearby-title">Nearby essentials</h3>
               <p class="eyebrow">DAILY LIFE · EDUCATION · LEISURE</p>
@@ -680,13 +681,13 @@
 
     <section class="enquire-band" id="enquire" aria-labelledby="enquire-title">
       <div class="section enquire-grid">
-        <a class="enquire-image-link" href="#register" aria-label="Register your interest in Goodwood Residence">
+        <a class="enquire-image-link" href="#register" aria-label="Register your interest in Goodwood Residence" data-reveal="photo">
           <figure class="enquire-image">
             <img src="assets/brochure-exterior.webp" alt="Aerial architectural rendering of the Goodwood Residence tower" loading="lazy">
             <figcaption>Artist’s impression</figcaption>
           </figure>
         </a>
-        <div>
+        <div data-reveal="block" data-reveal-delay="90">
           <p class="section-label">05 <span></span> ENQUIRE &amp; VIEW</p>
           <h2 id="enquire-title">See Goodwood<br><em>for yourself.</em></h2>
           <p>Register for current prices and available units, or arrange a viewing on WhatsApp.</p>
