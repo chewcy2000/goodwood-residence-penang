@@ -84,10 +84,11 @@
           <p>The layout sizes include the accessory parcel.</p>
         </div>
         <div class="layout-selector" aria-label="Goodwood Residence layouts">
-          <div class="tabs" aria-label="Floor plan types" hidden>
+          <div class="tabs" aria-label="Floor plan types" data-swipe-label="floor plan" hidden>
             <button type="button" id="tab-e" aria-controls="type-e">Type E <span>3+1 Bedrooms</span></button>
             <button type="button" id="tab-d" aria-controls="type-d">Type D <span>4 Bedrooms</span></button>
           </div>
+          <div class="tab-panels" id="floor-plan-panels">
           <article class="plan" id="type-e" aria-labelledby="type-e-title">
             <figure class="plan-image">
               <img src="assets/plan-e.webp" alt="Type E 3+1-bedroom floor plan" width="1157" height="1085" loading="lazy">
@@ -112,6 +113,7 @@
               <a class="inline-link" href="#register" data-layout-interest="Type D · 4 Bedrooms">Ask about Type D <span aria-hidden="true">↗</span></a>
             </div>
           </article>
+          </div>
         </div>
       </div>
     </section>
@@ -418,11 +420,12 @@
       </div>
       <div class="facility-block">
         <h3>Facilities by level</h3>
-        <div class="tabs" aria-label="Facility levels" hidden>
+        <div class="tabs" aria-label="Facility levels" data-swipe-label="facilities level" hidden>
           <button type="button" id="tab-level-7" aria-controls="level-7">Level 7 <span>Podium</span></button>
           <button type="button" id="tab-level-17" aria-controls="level-17">Level 17</button>
           <button type="button" id="tab-level-18" aria-controls="level-18">Level 18</button>
         </div>
+        <div class="tab-panels" id="facility-level-panels">
         <div class="facility-level" id="level-7">
           <h4>Level 7 · Podium</h4>
           <ul class="amenity-grid" id="podium-facility-list">
@@ -468,6 +471,7 @@
             <li>Reading corner</li><li>Living lounge</li><li>Discussion corner</li><li>Herb garden</li>
           </ul>
         </div>
+        </div>
       </div>
     </section>
 
@@ -487,6 +491,7 @@
         <button type="button" data-photo-filter="level-17" aria-pressed="false" aria-controls="facility-photos">Yoga area</button>
         <button type="button" data-photo-filter="level-30" aria-pressed="false" aria-controls="facility-photos">Private sky lounge</button>
       </div>
+      <p class="gallery-swipe-hint">Swipe photos left or right <span aria-hidden="true">↔</span></p>
       <div class="facility-gallery" id="facility-photos" role="region" aria-labelledby="gallery-title" tabindex="0">
         <figure class="gallery-card" data-photo-group="entrance" style="--image-ratio:1.1585872576177285">
           <div class="gallery-visual"><div class="photo-crop" style="--photo-ratio:1673 / 1444;--crop-width:153.018530%;--crop-left:-26.539151%;--crop-top:-2.285319%;--crop-ratio:1.1585872576177285">

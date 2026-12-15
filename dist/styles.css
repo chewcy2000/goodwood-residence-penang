@@ -146,7 +146,9 @@ h2 em { font-size: 1.12em; line-height: .94; }
 .tabs button[aria-selected="true"] { background: var(--navy); border-color: var(--navy); color: white; }
 .plan { display: grid; grid-template-columns: 1.2fr .8fr; background: white; border: 1px solid var(--line); overflow: hidden; border-radius: 16px; }
 .plan + .plan { margin-top: 1rem; }
-.tabs:not([hidden]) ~ .plan { margin-top: 0; }
+.tabs:not([hidden]) ~ .tab-panels > .plan { margin-top: 0; }
+.swipe-controls { display: none; }
+.gallery-swipe-hint { display: none; }
 .plan-image { display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); padding: clamp(.8rem, 3vw, 2.3rem); height: clamp(20rem, 42vw, 28rem); background: #fff; }
 .plan-image img { min-height: 0; height: 100%; object-fit: contain; }
 .plan-copy { align-content: center; padding: clamp(1.45rem, 3.5vw, 3.5rem); background: var(--paper); border-left: 1px solid var(--line); }
@@ -233,7 +235,7 @@ h2 em { font-size: 1.12em; line-height: .94; }
   #facilities .tabs { gap: .45rem; margin-bottom: .55rem; }
   #facilities .tabs button { padding: .4rem .8rem; font-size: .88rem; }
   .facility-level h4 { margin-bottom: .35rem; }
-  #facilities .tabs:not([hidden]) ~ .facility-level h4 { display: none; }
+  #facilities .tabs:not([hidden]) ~ .tab-panels .facility-level h4 { display: none; }
   .amenity-grid { gap: .35rem; }
   .amenity-grid li { gap: .35rem; min-height: 2.35rem; padding: .3rem .45rem; font-size: .79rem; line-height: 1.3; }
   .amenity-marker { width: 1.3rem; height: 1.3rem; }
@@ -402,6 +404,19 @@ footer { background: var(--deep); color: #dce9f4; }
   .register-card { border-radius: 0 0 16px 16px; }
   .plan-image { min-height: auto; height: clamp(17rem, 76vw, 29rem); }
   .plan-copy { border-left: 0; border-top: 1px solid var(--line); }
+  .tabs[data-swipe-label] { display: grid; grid-template-columns: repeat(var(--tab-count), minmax(0, 1fr)); gap: .45rem; }
+  .tabs[data-swipe-label] button { min-width: 0; min-height: 48px; padding: .5rem .3rem; font-size: .85rem; }
+  .tabs[data-swipe-label] button span { display: block; margin-left: 0; font-size: .65rem; }
+  .tab-panels.is-swipe-track { position: relative; display: flex; align-items: flex-start; gap: .8rem; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: none; }
+  .tab-panels.is-swipe-track::-webkit-scrollbar { display: none; }
+  .tab-panels.is-swipe-track > [role="tabpanel"] { flex: 0 0 100%; min-width: 0; margin-top: 0; scroll-snap-align: start; scroll-snap-stop: always; }
+  .swipe-controls { display: flex; align-items: center; justify-content: space-between; gap: .6rem; margin: -.15rem 0 .85rem; }
+  .swipe-controls button { display: grid; place-items: center; flex: 0 0 44px; width: 44px; height: 44px; border: 1px solid #9fbfd4; border-radius: 50%; background: white; color: var(--navy); font-size: 1.2rem; cursor: pointer; }
+  .swipe-controls button:disabled { opacity: .35; cursor: default; }
+  .swipe-progress { display: grid; text-align: center; line-height: 1.4; }
+  .swipe-progress strong { color: var(--navy); font-size: .8rem; }
+  .swipe-progress small { color: var(--muted); font-size: .7rem; }
+  .gallery-swipe-hint { display: flex; justify-content: space-between; margin-bottom: .65rem; color: var(--muted); font-size: .75rem; }
   .amenity-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .amenity-grid li { gap: .35rem; padding-inline: .5rem; overflow-wrap: anywhere; }
   .amenity-marker { width: 1.25rem; height: 1.25rem; }
